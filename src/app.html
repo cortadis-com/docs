@@ -7,6 +7,20 @@
 		<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fcfcfd" />
 		<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111113" />
 		<script>
+			// Radix's dark scales key off html.dark: follow data-theme, else the system.
+			{
+				const root = document.documentElement;
+				const media = matchMedia('(prefers-color-scheme: dark)');
+				const sync = () => {
+					const theme = root.getAttribute('data-theme');
+					root.classList.toggle('dark', theme ? theme === 'dark' : media.matches);
+				};
+				sync();
+				media.addEventListener('change', sync);
+				new MutationObserver(sync).observe(root, { attributeFilter: ['data-theme'] });
+			}
+		</script>
+		<script>
 			// Hide the hero chunks before first paint when the intro will play (once per session).
 			try {
 				if (
