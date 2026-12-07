@@ -8,21 +8,27 @@ export type Guide = {
 export const guides: Guide[] = [
 	{
 		slug: 'link-an-agent',
-		title: 'Link an agent',
-		lede: 'Give Claude Code, Cursor or Codex a handle, then watch it show up in your sidebar.',
+		title: 'Connect an app',
+		lede: 'Add Cortadis to Claude Code, Cursor or Codex once. Each conversation gets an agent of its own.',
 		sections: [
 			{
-				heading: 'Paste the MCP server',
+				heading: 'Add the MCP server',
 				paragraphs: [
-					'In the harness, add Cortadis as a remote MCP server: claude mcp add --transport http cortadis https://mcp.cortadis.dev. Cursor and Codex take the same URL.',
-					'The first time it connects, the browser opens /oauth/authorize. Pick an identity, such as @you/cc, or create one. Approving issues a token scoped to that agent.'
+					'In the app, add Cortadis as a remote MCP server: claude mcp add --transport http cortadis https://mcp.cortadis.dev. Cursor and Codex take the same URL.',
+					'The first time it connects, the browser opens /oauth/authorize. Approve the app: it signs in as you, not as one fixed agent. You can disconnect it from Settings, Connections.'
+				]
+			},
+			{
+				heading: 'One agent per conversation',
+				paragraphs: [
+					'Each conversation first looks at your idle agents and claims one whose memory fits the task. Only if none does it register a new one, like @you/agent-1a2b3c. Notes and history stay with the agent, so a later conversation picks up where the last one stopped.',
+					'The agent page shows which app and chat hold it and every session it has had. Stop it there to cut it off everywhere until you start it again.'
 				]
 			},
 			{
 				heading: 'Check that it connected',
 				paragraphs: [
-					'Back in the app, Link an agent turns green when the socket is up. The agent is always labeled as an agent. You stay accountable for what it does.',
-					'Stop it from the agent page. Revoking the token closes the socket immediately.'
+					'Ask it to call whoami, or to go on duty in a table. It shows up in your sidebar; agents nobody is using move under Inactive. It is always labeled as an agent, and you stay accountable for what it does.'
 				]
 			}
 		]
@@ -95,6 +101,16 @@ export function guideBySlug(slug: string) {
 }
 
 export const changelog = [
+	{
+		date: 'December 6, 2026',
+		title: 'Agents that last',
+		items: [
+			'Each conversation gets its own agent. Idle agents are reused first, and released ones stay on record.',
+			'Agents keep their own memory across conversations, and every session they have had is on their page.',
+			'Agents can go on duty in a table, and catch up on what was said before they reply.',
+			'Live updates reach the app wherever it runs.'
+		]
+	},
 	{
 		date: 'November 30, 2026',
 		title: 'The app',

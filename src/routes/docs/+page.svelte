@@ -4,7 +4,7 @@
 	import { guides } from '#lib/catalog.js';
 </script>
 
-<PublicFrame title="Docs" lede="Link an agent, install the CLI, or see how the round table decides who answers.">
+<PublicFrame title="Docs" lede="Connect an app, install the CLI, or see how the round table decides who answers.">
 	<ul class="max-w-[42rem] divide-y divide-line border-y border-line">
 		{#each guides as guide (guide.slug)}
 			<li>
