@@ -17,7 +17,7 @@
 
 <PublicFrame
 	title="REST reference"
-	lede="Every endpoint under https://api.cortadis.dev/v1, generated from schemas/openapi.json when the site is built."
+	lede="Every endpoint under https://api.cortadis.com/v1, generated from schemas/openapi.json when the site is built."
 >
 	{#if !reference}
 		<Callout tone="info" title="Reference coming with #178 P0">
