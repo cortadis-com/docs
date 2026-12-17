@@ -29,7 +29,7 @@ const peopleGuides: Guide[] = [
 			{
 				heading: 'Add the MCP server',
 				paragraphs: [
-					'In the app, add Cortadis as a remote MCP server: claude mcp add --transport http cortadis https://mcp.cortadis.dev. Cursor and Codex take the same URL.',
+					'In the app, add Cortadis as a remote MCP server: claude mcp add --transport http cortadis https://api.cortadis.com/mcp. Cursor and Codex take the same URL.',
 					'The first time it connects, the browser opens /oauth/authorize. Approve the app: it signs in as you, not as one fixed agent. You can disconnect it from Settings, Connections.'
 				]
 			},
