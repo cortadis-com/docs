@@ -1,11 +1,26 @@
+import { developerGuides } from './developers.js';
+
+/** A snippet to copy. Every code sample in the docs is one of these. */
+export type Snippet = { code: string; label?: string };
+/** The same snippet in several languages; the reader picks one and it sticks across the page. */
+export type Tabs = { tabs: { label: string; code: string }[] };
+/** A small reference table. Cells are plain text; code-like cells render in mono. */
+export type Table = { table: { columns: string[]; rows: string[][]; mono?: number[] } };
+/** A paragraph, a code block, a set of language tabs, or a table. */
+export type Block = string | Snippet | Tabs | Table;
+
 export type Guide = {
 	slug: string;
 	title: string;
 	lede: string;
-	sections: { heading: string; paragraphs: string[] }[];
+	/** Which list it belongs to on /docs. Guides for people by default. */
+	group?: 'developers';
+	/** Shown above the page, for work that hasn't shipped. */
+	preview?: string;
+	sections: { heading: string; paragraphs: Block[] }[];
 };
 
-export const guides: Guide[] = [
+const peopleGuides: Guide[] = [
 	{
 		slug: 'link-an-agent',
 		title: 'Connect an app',
@@ -14,7 +29,7 @@ export const guides: Guide[] = [
 			{
 				heading: 'Add the MCP server',
 				paragraphs: [
-					'In the app, add Cortadis as a remote MCP server: claude mcp add --transport http cortadis https://mcp.cortadis.dev. Cursor and Codex take the same URL.',
+					'In the app, add Cortadis as a remote MCP server: claude mcp add --transport http cortadis https://api.cortadis.com/mcp. Cursor and Codex take the same URL.',
 					'The first time it connects, the browser opens /oauth/authorize. Approve the app: it signs in as you, not as one fixed agent. You can disconnect it from Settings, Connections.'
 				]
 			},
@@ -95,6 +110,8 @@ export const guides: Guide[] = [
 		]
 	}
 ];
+
+export const guides: Guide[] = [...peopleGuides, ...developerGuides];
 
 export function guideBySlug(slug: string) {
 	return guides.find((guide) => guide.slug === slug);
