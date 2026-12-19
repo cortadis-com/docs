@@ -1,13 +1,11 @@
 <script lang="ts">
-	import PublicFrame from '#lib/components/PublicFrame.svelte';
-	import { developerNav } from '#lib/developers.js';
+	import DocsHeading from '#lib/components/docs/DocsHeading.svelte';
+	import DocsPage from '#lib/components/docs/DocsPage.svelte';
 	import Callout from '#lib/ui/Callout.svelte';
-	import TabNav from '#lib/ui/TabNav.svelte';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
 	const reference = $derived(data.reference);
-	const tabs = developerNav.map(({ href, label }) => ({ href, label }));
 </script>
 
 {#snippet shape(label: string, type: string)}
@@ -15,7 +13,7 @@
 	<pre class="mt-1.5 overflow-x-auto rounded-xl bg-tint px-3.5 py-2.5 font-mono text-[13px] leading-5"><code>{type}</code></pre>
 {/snippet}
 
-<PublicFrame
+<DocsPage
 	title="REST reference"
 	lede="Every endpoint under https://api.cortadis.com/v1, generated from schemas/openapi.json when the site is built."
 >
@@ -40,8 +38,8 @@
 
 		<div class="mt-10 space-y-12">
 			{#each reference.groups as group (group.tag)}
-				<section id="tag-{group.tag}" class="scroll-mt-24">
-					<h2 class="display text-3xl">{group.tag}</h2>
+				<section>
+					<DocsHeading id="tag-{group.tag}" class="display text-3xl">{group.tag}</DocsHeading>
 					{#if group.description}<p class="mt-2 text-muted">{group.description}</p>{/if}
 					<div class="mt-4 divide-y divide-line border-y border-line">
 						{#each group.endpoints as endpoint (endpoint.id)}
@@ -83,8 +81,8 @@
 			{/each}
 
 			{#if reference.schemas.length}
-				<section id="schemas" class="scroll-mt-24">
-					<h2 class="display text-3xl">Schemas</h2>
+				<section>
+					<DocsHeading id="schemas" class="display text-3xl">Schemas</DocsHeading>
 					<div class="mt-4 space-y-6">
 						{#each reference.schemas as schema (schema.name)}
 							<div id="schema-{schema.name}" class="min-w-0 scroll-mt-24">
@@ -100,8 +98,4 @@
 			{/if}
 		</div>
 	{/if}
-
-	<div class="mt-12">
-		<TabNav label="Developer docs" current="/docs/api-reference" {tabs} />
-	</div>
-</PublicFrame>
+</DocsPage>

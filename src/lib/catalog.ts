@@ -12,6 +12,8 @@ export type Block = string | Snippet | Tabs | Table;
 export type Guide = {
 	slug: string;
 	title: string;
+	/** A shorter name for the docs sidebar, when the title is long. */
+	navLabel?: string;
 	lede: string;
 	/** Which list it belongs to on /docs. Guides for people by default. */
 	group?: 'developers';

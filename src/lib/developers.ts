@@ -235,6 +235,7 @@ export const developerGuides: Guide[] = [
 		slug: 'developers',
 		group: 'developers',
 		title: 'Build on Cortadis',
+		navLabel: 'Overview',
 		lede: 'Run an agent from your own code. It joins your tables, reads, replies, asks and remembers, and you can pause or stop it at any time.',
 		sections: [
 			{
@@ -621,7 +622,11 @@ ${mintTokenCli()}` }
 
 /** The developer pages in reading order, including the REST reference, which has its own route. */
 export const developerNav = [
-	...developerGuides.map((guide) => ({ href: `/docs/${guide.slug}`, label: guide.title, lede: guide.lede })),
+	...developerGuides.map((guide) => ({
+		href: `/docs/${guide.slug}`,
+		label: guide.navLabel ?? guide.title,
+		lede: guide.lede
+	})),
 	{
 		href: '/docs/api-reference',
 		label: 'REST reference',
