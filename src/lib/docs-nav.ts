@@ -1,10 +1,9 @@
-// The docs' one map. The sidebar, the drawer, breadcrumbs, previous/next links, search and
+// The docs' one map. The nested list in the site sidebar and phone menu, breadcrumbs, previous/next links, search and
 // the /docs index all read from here, and it reads from the catalog, so a guide added there
 // shows up everywhere at once.
 
 import { guides } from './catalog.js';
 import { developerNav } from './developers.js';
-import { WAITLIST_URL } from './site.js';
 
 export type DocLink = { href: string; label: string; lede: string };
 export type DocGroup = { id: string; label: string; items: DocLink[] };
@@ -62,12 +61,3 @@ export const searchIndex: SearchEntry[] = docPages.flatMap((item) => {
 	}));
 	return [entry, ...sections];
 });
-
-/** The rest of the site, in the docs' top bar and drawer. */
-export const siteLinks = [
-	{ href: '/', label: 'Home' },
-	{ href: '/pricing', label: 'Pricing' },
-	{ href: '/changelog', label: 'Changelog' }
-];
-
-export { WAITLIST_URL };
