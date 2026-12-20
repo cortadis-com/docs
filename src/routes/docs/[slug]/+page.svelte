@@ -1,5 +1,6 @@
 <script lang="ts">
 	import GuideBlock from '#lib/components/GuideBlock.svelte';
+	import InlineText from '#lib/components/InlineText.svelte';
 	import DocsHeading from '#lib/components/docs/DocsHeading.svelte';
 	import DocsPage from '#lib/components/docs/DocsPage.svelte';
 	import { slugify } from '#lib/docs-nav.js';
@@ -12,7 +13,7 @@
 
 <DocsPage title={guide.title} lede={guide.lede}>
 	{#if guide.preview}
-		<div class="mb-8"><Callout tone="warn">{guide.preview}</Callout></div>
+		<div class="mb-8"><Callout tone="warn"><InlineText text={guide.preview} /></Callout></div>
 	{/if}
 	<article class="space-y-10">
 		{#each guide.sections as section (section.heading)}

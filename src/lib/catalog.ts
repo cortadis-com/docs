@@ -4,10 +4,15 @@ import { developerGuides } from './developers.js';
 export type Snippet = { code: string; label?: string };
 /** The same snippet in several languages; the reader picks one and it sticks across the page. */
 export type Tabs = { tabs: { label: string; code: string }[] };
-/** A small reference table. Cells are plain text; code-like cells render in mono. */
+/** A small reference table. Code-like columns render in mono; other cells may use backticks. */
 export type Table = { table: { columns: string[]; rows: string[][]; mono?: number[] } };
-/** A paragraph, a code block, a set of language tabs, or a table. */
-export type Block = string | Snippet | Tabs | Table;
+/** A boxed note with a title and a short list, such as what a preview can't do yet. */
+export type Note = { note: { title: string; items: string[] } };
+/**
+ * A paragraph, a code block, a set of language tabs, a table, or a note. In paragraphs,
+ * table cells and note items, text wrapped in backticks renders as inline code.
+ */
+export type Block = string | Snippet | Tabs | Table | Note;
 
 export type Guide = {
 	slug: string;
