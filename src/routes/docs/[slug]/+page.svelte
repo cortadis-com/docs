@@ -13,7 +13,7 @@
 
 <DocsPage title={guide.title} lede={guide.lede}>
 	{#if guide.preview}
-		<div class="mb-8"><Callout tone="warn"><InlineText text={guide.preview} /></Callout></div>
+		<div class="mb-8"><Callout tone="neutral"><InlineText text={guide.preview} /></Callout></div>
 	{/if}
 	<article class="space-y-10">
 		{#each guide.sections as section (section.heading)}

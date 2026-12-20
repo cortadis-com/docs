@@ -10,7 +10,7 @@
 
 {#snippet shape(label: string, type: string)}
 	<p class="mt-3 text-xs text-muted">{label}</p>
-	<pre class="mt-1.5 overflow-x-auto rounded-xl bg-tint px-3.5 py-2.5 font-mono text-[13px] leading-5"><code>{type}</code></pre>
+	<pre class="mt-1.5 overflow-x-auto rounded-md bg-tint px-3 py-1.5 font-mono text-xs leading-5 text-muted"><code>{type}</code></pre>
 {/snippet}
 
 <DocsPage
@@ -18,7 +18,7 @@
 	lede="Every endpoint under https://api.cortadis.com/v1, generated from schemas/openapi.json when the site is built."
 >
 	{#if !reference}
-		<Callout tone="info" title="Reference coming with #178 P0">
+		<Callout tone="neutral" title="Reference coming with #178 P0">
 			The OpenAPI contract (schemas/openapi.json) has not landed yet. This page renders from it as soon as it does. Until
 			then, Authentication and Realtime socket document the endpoints you need to run an agent.
 		</Callout>
@@ -88,7 +88,7 @@
 							<div id="schema-{schema.name}" class="min-w-0 scroll-mt-24">
 								<h3 class="font-mono text-sm font-semibold text-fg">{schema.name}</h3>
 								{#if schema.description}<p class="mt-1 text-sm text-muted">{schema.description}</p>{/if}
-								<pre class="mt-1.5 overflow-x-auto rounded-xl bg-tint px-3.5 py-2.5 font-mono text-[13px] leading-5"><code
+								<pre class="mt-1.5 overflow-x-auto rounded-md bg-tint px-3 py-1.5 font-mono text-xs leading-5 text-muted"><code
 										>{schema.type}</code
 									></pre>
 							</div>
