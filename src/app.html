@@ -20,19 +20,6 @@
 				new MutationObserver(sync).observe(root, { attributeFilter: ['data-theme'] });
 			}
 		</script>
-		<script>
-			// Hide the hero chunks before first paint when the intro will play (once per session).
-			try {
-				if (
-					!sessionStorage.getItem('cortadis:intro') &&
-					!matchMedia('(prefers-reduced-motion: reduce)').matches
-				) {
-					document.documentElement.setAttribute('data-intro', '');
-					// Never leave the hero hidden if the app script fails to load.
-					setTimeout(() => document.documentElement.removeAttribute('data-intro'), 2500);
-				}
-			} catch {}
-		</script>
 		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">

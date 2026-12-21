@@ -1,0 +1,5 @@
+# Cloudflare Pages project for docs.cortadis.com (main) and docs.cortadis.dev (dev).
+# Deployed by .github/workflows/deploy.yml with `wrangler pages deploy`.
+name = "cortadis-docs"
+pages_build_output_dir = "build"
+compatibility_date = "2026-12-01"
