@@ -1,5 +1,13 @@
-# Cloudflare Pages project for docs.cortadis.com (main) and docs.cortadis.dev (dev).
-# Deployed by .github/workflows/deploy.yml with `wrangler pages deploy`.
+# The docs as two static-asset Workers, deployed by .github/workflows/deploy.yml:
+#   main -> cortadis-docs          https://docs.cortadis.com   (production)
+#   dev  -> cortadis-docs-staging  https://docs.cortadis.dev   (staging, `--env staging`)
 name = "cortadis-docs"
-pages_build_output_dir = "build"
 compatibility_date = "2026-12-01"
+routes = [{ pattern = "docs.cortadis.com", custom_domain = true }]
+
+[assets]
+directory = "./build"
+
+[env.staging]
+name = "cortadis-docs-staging"
+routes = [{ pattern = "docs.cortadis.dev", custom_domain = true }]
