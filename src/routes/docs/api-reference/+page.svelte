@@ -1,5 +1,6 @@
 <script lang="ts">
 	import PublicFrame from '#lib/components/PublicFrame.svelte';
+	import { docsSections } from '#lib/catalog.js';
 	import { developerNav } from '#lib/developers.js';
 	import Callout from '#lib/ui/Callout.svelte';
 	import TabNav from '#lib/ui/TabNav.svelte';
@@ -16,6 +17,7 @@
 {/snippet}
 
 <PublicFrame
+	sections={docsSections}
 	title="REST reference"
 	lede="Every endpoint under https://api.cortadis.com/v1, generated from schemas/openapi.json when the site is built."
 >
