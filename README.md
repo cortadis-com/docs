@@ -18,12 +18,7 @@ rest of the site (Home, Pricing, the waitlist, legal) go to https://cortadis.com
 
 ## @cortadis/ui
 
-<!-- TODO: once @cortadis/ui is on npm, replace the vendored tarball:
-     pnpm add @cortadis/ui@0.1.x && rm -r vendor
-     (ui-publish.yml in cortadis-com/cortadis publishes 0.1.0 first, then patch bumps). -->
-Until `@cortadis/ui` is published, `package.json` installs it from `vendor/cortadis-ui-0.1.0.tgz`
-(`pnpm pack` of `packages/ui` in cortadis-com/cortadis). Once npm has it, pin
-`"@cortadis/ui": "^0.1.0"` (or the exact version published) and delete `vendor/`.
+The site's tokens and shared components come from [`@cortadis/ui`](https://www.npmjs.com/package/@cortadis/ui), published from `packages/ui` in cortadis-com/cortadis. It's pinned to an exact version in `package.json`. To pick up a new release, bump that version in a PR.
 
 ## Schemas
 

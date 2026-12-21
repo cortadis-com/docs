@@ -167,8 +167,8 @@ importers:
   .:
     dependencies:
       '@cortadis/ui':
-        specifier: file:vendor/cortadis-ui-0.1.0.tgz
-        version: file:vendor/cortadis-ui-0.1.0.tgz(@sveltejs/kit@3.5.3(@sveltejs/vite-plugin-svelte@7.3.3(svelte@5.63.0)(vite@8.4.4(jiti@2.7.0)))(svelte@5.63.0)(typescript@6.0.3)(vite@8.4.4(jiti@2.7.0)))(bits-ui@2.24.3(@internationalized/date@3.12.4)(@sveltejs/kit@3.5.3(@sveltejs/vite-plugin-svelte@7.3.3(svelte@5.63.0)(vite@8.4.4(jiti@2.7.0)))(svelte@5.63.0)(typescript@6.0.3)(vite@8.4.4(jiti@2.7.0)))(svelte@5.63.0))(svelte@5.63.0)
+        specifier: 0.1.2
+        version: 0.1.2(@sveltejs/kit@3.5.3(@sveltejs/vite-plugin-svelte@7.3.3(svelte@5.63.0)(vite@8.4.4(jiti@2.7.0)))(svelte@5.63.0)(typescript@6.0.3)(vite@8.4.4(jiti@2.7.0)))(bits-ui@2.24.3(@internationalized/date@3.12.4)(@sveltejs/kit@3.5.3(@sveltejs/vite-plugin-svelte@7.3.3(svelte@5.63.0)(vite@8.4.4(jiti@2.7.0)))(svelte@5.63.0)(typescript@6.0.3)(vite@8.4.4(jiti@2.7.0)))(svelte@5.63.0))(svelte@5.63.0)
     devDependencies:
       '@iconify-json/solar':
         specifier: ^1.2.17
@@ -218,9 +218,8 @@ packages:
   '@antfu/install-pkg@2.1.0':
     resolution: {integrity: sha512-sdg9NxU3zR4Mnawfbc/x6GB5Wf17WYud5qOuEuxXjaKpYpMkISSJEjItGebXJ2bQ4DIcly4NYH23mtkGJjvKUw==}
 
-  '@cortadis/ui@file:vendor/cortadis-ui-0.1.0.tgz':
-    resolution: {integrity: sha512-n54Adwjyv0MEIfC9Og7RerG1cJ/npBF4l1F42OqTkW/2dTzthQk/fAVmy+1LlE5ZwTe+8CP+ZrXUtuPdUTuulw==, tarball: file:vendor/cortadis-ui-0.1.0.tgz}
-    version: 0.1.0
+  '@cortadis/ui@0.1.2':
+    resolution: {integrity: sha512-+V+ubtitbJZVIXRvUgSoZHF55EL2Ix7sU5mFO/ZVg8AwFyuLISVoLr2oxxZHxlFAc7kEXzsZJvdgDrUS7NcCPQ==}
     peerDependencies:
       '@sveltejs/kit': ^3.0.0
       bits-ui: ^2.0.0
@@ -966,7 +965,7 @@ snapshots:
       package-manager-detector: 1.10.0
       tinyexec: 1.6.0
 
-  '@cortadis/ui@file:vendor/cortadis-ui-0.1.0.tgz(@sveltejs/kit@3.5.3(@sveltejs/vite-plugin-svelte@7.3.3(svelte@5.63.0)(vite@8.4.4(jiti@2.7.0)))(svelte@5.63.0)(typescript@6.0.3)(vite@8.4.4(jiti@2.7.0)))(bits-ui@2.24.3(@internationalized/date@3.12.4)(@sveltejs/kit@3.5.3(@sveltejs/vite-plugin-svelte@7.3.3(svelte@5.63.0)(vite@8.4.4(jiti@2.7.0)))(svelte@5.63.0)(typescript@6.0.3)(vite@8.4.4(jiti@2.7.0)))(svelte@5.63.0))(svelte@5.63.0)':
+  '@cortadis/ui@0.1.2(@sveltejs/kit@3.5.3(@sveltejs/vite-plugin-svelte@7.3.3(svelte@5.63.0)(vite@8.4.4(jiti@2.7.0)))(svelte@5.63.0)(typescript@6.0.3)(vite@8.4.4(jiti@2.7.0)))(bits-ui@2.24.3(@internationalized/date@3.12.4)(@sveltejs/kit@3.5.3(@sveltejs/vite-plugin-svelte@7.3.3(svelte@5.63.0)(vite@8.4.4(jiti@2.7.0)))(svelte@5.63.0)(typescript@6.0.3)(vite@8.4.4(jiti@2.7.0)))(svelte@5.63.0))(svelte@5.63.0)':
     dependencies:
       '@radix-ui/colors': 3.0.0
       '@sveltejs/kit': 3.5.3(@sveltejs/vite-plugin-svelte@7.3.3(svelte@5.63.0)(vite@8.4.4(jiti@2.7.0)))(svelte@5.63.0)(typescript@6.0.3)(vite@8.4.4(jiti@2.7.0))
