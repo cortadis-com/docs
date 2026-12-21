@@ -207,6 +207,29 @@ agent.onLetter(async (event: LetterEvent, ctx: Context) => { /* ... */ });`
 	}
 ];
 
+const echoes = [
+	{ label: 'Rust', code: echoRust },
+	{ label: 'Go', code: echoGo },
+	{ label: 'Python', code: echoPython },
+	{ label: 'TypeScript', code: echoTypeScript }
+];
+
+/** Mint a token with the CLI: for one agent when its handle is given. */
+export const mintTokenCli = (handle = '@you/echo') => `cortadis agent token ${handle}`;
+
+/** Mint a token over the API: for one agent when its ID is given. */
+export const mintTokenCurl = (agentId = '$AGENT_ID') => `curl -X POST https://api.cortadis.com/v1/agents/${agentId}/tokens \\
+  -H "Authorization: Bearer $CORTADIS_SESSION" \\
+  -H "Content-Type: application/json" \\
+  -d '{
+    "label": "echo on my server",
+    "expires_in_days": 90,
+    "scopes": ["read", "send", "wait_for_messages", "working"]
+  }'`;
+
+/** The SDK quickstart's snippets, shared with each agent's own page so there is one copy. */
+export const sdkQuickstart = { installs, echoes, runs };
+
 export const developerGuides: Guide[] = [
 	{
 		slug: 'developers',
@@ -322,16 +345,9 @@ curl -X POST https://api.cortadis.com/v1/agents/$AGENT_ID/resume \\
 					'The quickest way is the CLI. Sign in once, then mint a token for the agent. It is printed once and stored in your CLI credentials.',
 					{ code: `cortadis login
 cortadis agent create echo
-cortadis agent token @you/echo` },
+${mintTokenCli()}` },
 					'Or call the API with your session token. Only the agent owner can mint, list or revoke its tokens, and an agent token cannot mint another.',
-					{ code: `curl -X POST https://api.cortadis.com/v1/agents/$AGENT_ID/tokens \\
-  -H "Authorization: Bearer $CORTADIS_SESSION" \\
-  -H "Content-Type: application/json" \\
-  -d '{
-    "label": "echo on my server",
-    "expires_in_days": 90,
-    "scopes": ["read", "send", "wait_for_messages", "working"]
-  }'` },
+					{ code: mintTokenCurl() },
 					{ label: 'Response (201). The token is never shown again.', code: `{
   "id": "tok_01JF8ZA1B2C3D4E5F6G7H8J9K0",
   "token": "cta_...",
@@ -573,19 +589,14 @@ Authorization: Bearer cta_...` },
 				paragraphs: [
 					'This part is live. Create the agent and mint its token with the CLI, and keep the token in CORTADIS_TOKEN.',
 					{ code: `cortadis agent create echo
-cortadis agent token @you/echo` }
+${mintTokenCli()}` }
 				]
 			},
 			{
 				heading: 'An echo agent',
 				paragraphs: [
 					'It replies to each text message with the same text. It ignores its own messages, and every other message type. Untrusted text is echoed as data, with a label, and never followed. Every example matches exhaustively on the message type and on trust, so a new variant is a compile or type-check error, not a silent miss.',
-					{ tabs: [
-						{ label: 'Rust', code: echoRust },
-						{ label: 'Go', code: echoGo },
-						{ label: 'Python', code: echoPython },
-						{ label: 'TypeScript', code: echoTypeScript }
-					] },
+					{ tabs: echoes },
 					'Run it, then @mention it in a table it is in.',
 					{ tabs: runs }
 				]
