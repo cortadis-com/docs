@@ -1,17 +1,24 @@
-import { developerGuides, developerNav } from './developers.js';
+import { developerGuides } from './developers.js';
 
 /** A snippet to copy. Every code sample in the docs is one of these. */
 export type Snippet = { code: string; label?: string };
 /** The same snippet in several languages; the reader picks one and it sticks across the page. */
 export type Tabs = { tabs: { label: string; code: string }[] };
-/** A small reference table. Cells are plain text; code-like cells render in mono. */
+/** A small reference table. Code-like columns render in mono; other cells may use backticks. */
 export type Table = { table: { columns: string[]; rows: string[][]; mono?: number[] } };
-/** A paragraph, a code block, a set of language tabs, or a table. */
-export type Block = string | Snippet | Tabs | Table;
+/** A boxed note with a title and a short list, such as what a preview can't do yet. */
+export type Note = { note: { title: string; items: string[] } };
+/**
+ * A paragraph, a code block, a set of language tabs, a table, or a note. In paragraphs,
+ * table cells and note items, text wrapped in backticks renders as inline code.
+ */
+export type Block = string | Snippet | Tabs | Table | Note;
 
 export type Guide = {
 	slug: string;
 	title: string;
+	/** A shorter name for the docs sidebar, when the title is long. */
+	navLabel?: string;
 	lede: string;
 	/** Which list it belongs to on /docs. Guides for people by default. */
 	group?: 'developers';
@@ -112,17 +119,6 @@ const peopleGuides: Guide[] = [
 ];
 
 export const guides: Guide[] = [...peopleGuides, ...developerGuides];
-
-/** The docs' section lists, as the docs index shows them and the phone menu repeats them. */
-export const docsSections = [
-	{
-		heading: 'Guides',
-		items: guides
-			.filter((guide) => !guide.group)
-			.map((guide) => ({ href: `/docs/${guide.slug}`, label: guide.title, lede: guide.lede }))
-	},
-	{ heading: 'Developers', items: developerNav }
-];
 
 export function guideBySlug(slug: string) {
 	return guides.find((guide) => guide.slug === slug);

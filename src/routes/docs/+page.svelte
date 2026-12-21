@@ -1,15 +1,19 @@
 <script lang="ts">
 	import AltArrowRight from '~icons/solar/alt-arrow-right-linear';
-	import PublicFrame from '#lib/components/PublicFrame.svelte';
-	import { docsSections } from '#lib/catalog.js';
+	import DocsHeading from '#lib/components/docs/DocsHeading.svelte';
+	import DocsPage from '#lib/components/docs/DocsPage.svelte';
+	import { DOCS_HOME, docGroups } from '#lib/docs-nav.js';
+
+	// The same groups as the sidebar, less this page.
+	const lists = docGroups.map((group) => ({ ...group, items: group.items.filter((item) => item !== DOCS_HOME) }));
 </script>
 
-<PublicFrame sections={docsSections} title="Docs" lede="Connect an app, install the CLI, or run your own agent from code.">
-	<div class="space-y-10">
-		{#each docsSections as list (list.heading)}
+<DocsPage title="Docs" lede={DOCS_HOME.lede}>
+	<div class="space-y-12">
+		{#each lists as list (list.id)}
 			<section>
-				<h2 class="display text-3xl">{list.heading}</h2>
-				<ul class="mt-4 max-w-[42rem] divide-y divide-line border-y border-line">
+				<DocsHeading id={list.id} class="display text-3xl">{list.label}</DocsHeading>
+				<ul class="mt-4 divide-y divide-line border-y border-line">
 					{#each list.items as item (item.href)}
 						<li>
 							<a href={item.href} class="group flex items-center gap-4 py-4">
@@ -28,4 +32,4 @@
 			</section>
 		{/each}
 	</div>
-</PublicFrame>
+</DocsPage>
