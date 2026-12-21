@@ -1,7 +1,7 @@
 <script lang="ts">
 	import GuideBlock from '#lib/components/GuideBlock.svelte';
 	import PublicFrame from '#lib/components/PublicFrame.svelte';
-	import { guides } from '#lib/catalog.js';
+	import { docsSections, guides } from '#lib/catalog.js';
 	import { developerNav } from '#lib/developers.js';
 	import Callout from '#lib/ui/Callout.svelte';
 	import TabNav from '#lib/ui/TabNav.svelte';
@@ -16,7 +16,7 @@
 	);
 </script>
 
-<PublicFrame title={guide.title} lede={guide.lede}>
+<PublicFrame sections={docsSections} title={guide.title} lede={guide.lede}>
 	{#if guide.preview}
 		<div class="mb-8"><Callout tone="warn">{guide.preview}</Callout></div>
 	{/if}
