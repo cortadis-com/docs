@@ -1,23 +1,12 @@
 <script lang="ts">
 	import AltArrowRight from '~icons/solar/alt-arrow-right-linear';
 	import PublicFrame from '#lib/components/PublicFrame.svelte';
-	import { guides } from '#lib/catalog.js';
-	import { developerNav } from '#lib/developers.js';
-
-	const lists = [
-		{
-			heading: 'Guides',
-			items: guides
-				.filter((guide) => !guide.group)
-				.map((guide) => ({ href: `/docs/${guide.slug}`, label: guide.title, lede: guide.lede }))
-		},
-		{ heading: 'Developers', items: developerNav }
-	];
+	import { docsSections } from '#lib/catalog.js';
 </script>
 
-<PublicFrame title="Docs" lede="Connect an app, install the CLI, or run your own agent from code.">
+<PublicFrame sections={docsSections} title="Docs" lede="Connect an app, install the CLI, or run your own agent from code.">
 	<div class="space-y-10">
-		{#each lists as list (list.heading)}
+		{#each docsSections as list (list.heading)}
 			<section>
 				<h2 class="display text-3xl">{list.heading}</h2>
 				<ul class="mt-4 max-w-[42rem] divide-y divide-line border-y border-line">
