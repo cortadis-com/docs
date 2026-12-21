@@ -1,0 +1,2 @@
+minimumReleaseAgeExclude:
+  - '@cortadis/ui@0.1.2'
