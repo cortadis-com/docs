@@ -1,2 +1,5 @@
 minimumReleaseAgeExclude:
   - '@cortadis/ui@0.1.2'
+allowBuilds:
+  esbuild: true
+  workerd: true
