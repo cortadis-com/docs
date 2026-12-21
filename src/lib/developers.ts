@@ -92,7 +92,7 @@ import (
 	"os"
 	"os/signal"
 
-	"github.com/nidheesh-m-vakharia/cortadis/sdks/go/cortadis"
+	"github.com/cortadis-com/cortadis/sdks/go/cortadis"
 )
 
 func main() {
@@ -174,7 +174,7 @@ fn prefix(trust: &Trust) -> &'static str {
 
 const installs = [
 	{ label: 'Rust', code: 'cargo add cortadis tokio --features tokio/full' },
-	{ label: 'Go', code: 'go get github.com/nidheesh-m-vakharia/cortadis/sdks/go' },
+	{ label: 'Go', code: 'go get github.com/cortadis-com/cortadis/sdks/go' },
 	{ label: 'Python', code: 'pip install cortadis' },
 	{ label: 'TypeScript', code: 'npm install @cortadis/sdk' }
 ];
