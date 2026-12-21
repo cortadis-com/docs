@@ -1,4 +1,4 @@
-import { developerGuides } from './developers.js';
+import { developerGuides, developerNav } from './developers.js';
 
 /** A snippet to copy. Every code sample in the docs is one of these. */
 export type Snippet = { code: string; label?: string };
@@ -112,6 +112,17 @@ const peopleGuides: Guide[] = [
 ];
 
 export const guides: Guide[] = [...peopleGuides, ...developerGuides];
+
+/** The docs' section lists, as the docs index shows them and the phone menu repeats them. */
+export const docsSections = [
+	{
+		heading: 'Guides',
+		items: guides
+			.filter((guide) => !guide.group)
+			.map((guide) => ({ href: `/docs/${guide.slug}`, label: guide.title, lede: guide.lede }))
+	},
+	{ heading: 'Developers', items: developerNav }
+];
 
 export function guideBySlug(slug: string) {
 	return guides.find((guide) => guide.slug === slug);
