@@ -1,17 +1,18 @@
 <!-- The docs' frame: the site shell exactly as on the home page, and in its column the article
      at the home page's left edge and measure (42rem). From 1280px, where home shows its
-     section rail, one quiet rail sits on the right: search, "In this section", "On this page".
-     Narrower, the rail goes and DocsPage ends each page on "In this section". Nav data:
-     #lib/docs-nav. -->
+     section rail, one quiet rail sits on the right: search and "On this page". The docs
+     sections sit in the site sidebar (and the phone menu). Nav data: #lib/docs-nav. -->
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import SiteShell from '#lib/components/SiteShell.svelte';
 	import DocsOutline from '#lib/components/docs/DocsOutline.svelte';
 	import DocsSearch, { docsSearch } from '#lib/components/docs/DocsSearch.svelte';
-	import DocsSection from '#lib/components/docs/DocsSection.svelte';
+	import { docGroups } from '#lib/docs-nav.js';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
+
+	const sections = docGroups.map((group) => ({ heading: group.label, items: group.items }));
 
 	let article = $state<HTMLElement>();
 	let scroller = $state<HTMLDivElement>();
@@ -31,7 +32,7 @@
 
 <svelte:window {onkeydown} />
 
-<SiteShell bind:scroller join={false} rail={false}>
+<SiteShell bind:scroller {sections} join={false} rail={false}>
 	<div class="grid xl:grid-cols-[minmax(0,42rem)_minmax(0,1fr)] xl:gap-12">
 		<div bind:this={article} class="max-w-[42rem] min-w-0">
 			{@render children()}
@@ -48,7 +49,6 @@
 					Search docs
 					<span class="text-xs leading-none" aria-hidden="true">{mod}K</span>
 				</button>
-				<DocsSection />
 				<DocsOutline root={article} {scroller} />
 			</div>
 		</aside>
