@@ -1,10 +1,10 @@
 <script lang="ts">
-	import GuideBlock from '#lib/components/GuideBlock.svelte';
-	import InlineText from '#lib/components/InlineText.svelte';
-	import DocsHeading from '#lib/components/docs/DocsHeading.svelte';
-	import DocsPage from '#lib/components/docs/DocsPage.svelte';
+	import { GuideBlock } from '@cortadis/ui';
+	import { InlineText } from '@cortadis/ui';
+	import { DocsHeading } from '@cortadis/ui';
+	import { DocsPage } from '@cortadis/ui';
 	import { slugify } from '#lib/docs-nav.js';
-	import Callout from '#lib/ui/Callout.svelte';
+	import { Callout } from '@cortadis/ui';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();

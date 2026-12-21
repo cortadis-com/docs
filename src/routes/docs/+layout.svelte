@@ -4,13 +4,13 @@
      sections sit in the site sidebar (and the phone menu). Nav data: #lib/docs-nav. -->
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import SiteShell from '#lib/components/SiteShell.svelte';
-	import DocsOutline from '#lib/components/docs/DocsOutline.svelte';
-	import DocsSearch, { docsSearch } from '#lib/components/docs/DocsSearch.svelte';
-	import { docGroups } from '#lib/docs-nav.js';
+	import { DocsOutline, DocsSearch, SiteShell, docsSearch, setDocs } from '@cortadis/ui';
+	import { docGroups, docPage, searchIndex } from '#lib/docs-nav.js';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
+
+	setDocs({ find: docPage, search: searchIndex });
 
 	const sections = docGroups.map((group) => ({ heading: group.label, items: group.items }));
 

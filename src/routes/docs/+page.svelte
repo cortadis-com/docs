@@ -1,7 +1,7 @@
 <script lang="ts">
 	import AltArrowRight from '~icons/solar/alt-arrow-right-linear';
-	import DocsHeading from '#lib/components/docs/DocsHeading.svelte';
-	import DocsPage from '#lib/components/docs/DocsPage.svelte';
+	import { DocsHeading } from '@cortadis/ui';
+	import { DocsPage } from '@cortadis/ui';
 	import { DOCS_HOME, docGroups } from '#lib/docs-nav.js';
 
 	// The same groups as the sidebar, less this page.

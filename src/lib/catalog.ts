@@ -1,18 +1,9 @@
 import { developerGuides } from './developers.js';
 
-/** A snippet to copy. Every code sample in the docs is one of these. */
-export type Snippet = { code: string; label?: string };
-/** The same snippet in several languages; the reader picks one and it sticks across the page. */
-export type Tabs = { tabs: { label: string; code: string }[] };
-/** A small reference table. Code-like columns render in mono; other cells may use backticks. */
-export type Table = { table: { columns: string[]; rows: string[][]; mono?: number[] } };
-/** A boxed note with a title and a short list, such as what a preview can't do yet. */
-export type Note = { note: { title: string; items: string[] } };
-/**
- * A paragraph, a code block, a set of language tabs, a table, or a note. In paragraphs,
- * table cells and note items, text wrapped in backticks renders as inline code.
- */
-export type Block = string | Snippet | Tabs | Table | Note;
+import type { Block } from '@cortadis/ui';
+
+// The block types live with GuideBlock in @cortadis/ui.
+export type { Block, Note, Snippet, Table, Tabs } from '@cortadis/ui';
 
 export type Guide = {
 	slug: string;

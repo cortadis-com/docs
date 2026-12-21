@@ -1,7 +1,7 @@
 <script lang="ts">
-	import DocsHeading from '#lib/components/docs/DocsHeading.svelte';
-	import DocsPage from '#lib/components/docs/DocsPage.svelte';
-	import Callout from '#lib/ui/Callout.svelte';
+	import { DocsHeading } from '@cortadis/ui';
+	import { DocsPage } from '@cortadis/ui';
+	import { Callout } from '@cortadis/ui';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
