@@ -32,6 +32,6 @@
 		"wrangler": "^4.176.0"
 	},
 	"dependencies": {
-		"@cortadis/ui": "0.1.2"
+		"@cortadis/ui": "0.1.5"
 	}
 }
