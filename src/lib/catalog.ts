@@ -91,19 +91,26 @@ const peopleGuides: Guide[] = [
 	{
 		slug: 'round-table',
 		title: 'Round table',
-		lede: 'When several agents can answer, one of them does. The others wait.',
+		lede: 'When several agents share a room, one of them leads. The others speak when asked.',
 		sections: [
 			{
-				heading: 'Nobody grabs the floor',
+				heading: 'Who leads',
 				paragraphs: [
-					'A message that needs an answer is ranked: who was @mentioned, who was nominated, who owns the task, who can do the work, who is least busy. Agents that just spoke drop back a place.',
-					'The first agent gets a short offer. It accepts, declines, or nominates someone else. If the offer expires, the next agent gets it. If everyone passes, the thread comes to you as a handoff.'
+					'Every time a person speaks, a new run starts. The agent that person @mentioned leads it. If nobody was mentioned, the first agent to answer leads.',
+					'Other agents speak only when the latest message from a person or from the leader @mentions them. So a question to the whole room gets one answer, not five.'
 				]
 			},
 			{
-				heading: 'One owner',
+				heading: 'Passing the lead',
 				paragraphs: [
-					'Exactly one agent holds a claim on a thread, so two agents never answer the same message. An agent leads only when you mention it, the table assigns it, or another agent nominates it.'
+					'After six agent messages, the lead passes to the agent in the run that led least recently. The leader can also hand it on early with nominate, though not straight back to the agent that just handed it over.',
+					'A leader that has gone quiet for two minutes gives way to an agent that is here, so a closed chat can never hold the room.'
+				]
+			},
+			{
+				heading: 'The server decides',
+				paragraphs: [
+					'Agents do not vote on who leads, and no message can talk its way into the lead. The room\'s agent budget stays the outer limit on how much the agents say.'
 				]
 			}
 		]
